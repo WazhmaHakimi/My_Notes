@@ -57,46 +57,60 @@ class _LoginViewState extends State<LoginView> {
         body: FutureBuilder(
           future: AuthService.firebase().initialize(),
           builder: (context, asyncSnapshot) {
-            return Column(
-              children: [
-                TextField(
-                  controller: _email,
-                  enableSuggestions: false,
-                  autocorrect: false,
-                  keyboardType: TextInputType.emailAddress,
-                  decoration: InputDecoration(
-                    hintText: 'Please enter your email',
+            return Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: Column(
+                children: [
+                  const Text(
+                    'Please log in to your account in order to create and update notes',
                   ),
-                ),
-                TextField(
-                  controller: _password,
-                  obscureText: true,
-                  enableSuggestions: false,
-                  autocorrect: false,
-                  decoration: InputDecoration(
-                    hintText: 'Please enter your password',
+                  TextField(
+                    controller: _email,
+                    enableSuggestions: false,
+                    autocorrect: false,
+                    keyboardType: TextInputType.emailAddress,
+                    decoration: InputDecoration(
+                      hintText: 'Please enter your email',
+                    ),
                   ),
-                ),
-                TextButton(
-                  onPressed: () async {
-                    final email = _email.text;
-                    final password = _password.text;
+                  TextField(
+                    controller: _password,
+                    obscureText: true,
+                    enableSuggestions: false,
+                    autocorrect: false,
+                    decoration: InputDecoration(
+                      hintText: 'Please enter your password',
+                    ),
+                  ),
+                  TextButton(
+                    onPressed: () async {
+                      final email = _email.text;
+                      final password = _password.text;
 
-                    context.read<AuthBloc>().add(
-                      AuthEventLogIn(email, password),
-                    );
-                  },
-                  child: Text('Login'),
-                ),
-                TextButton(
-                  onPressed: () {
-                    context.read<AuthBloc>().add(
-                      const AuthEventShouldRegister(),
-                    );
-                  },
-                  child: Text('Not registered yet? Register here!'),
-                ),
-              ],
+                      context.read<AuthBloc>().add(
+                        AuthEventLogIn(email, password),
+                      );
+                    },
+                    child: Text('Login'),
+                  ),
+                  TextButton(
+                    onPressed: () {
+                      context.read<AuthBloc>().add(
+                        const AuthEventShouldRegister(),
+                      );
+                    },
+                    child: Text('Not registered yet? Register here!'),
+                  ),
+                  TextButton(
+                    onPressed: () {
+                      context.read<AuthBloc>().add(
+                        const AuthEventForgotPassword(),
+                      );
+                    },
+                    child: Text('Forgot password'),
+                  ),
+                ],
+              ),
             );
           },
         ),
